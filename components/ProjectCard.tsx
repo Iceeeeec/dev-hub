@@ -1,5 +1,12 @@
+/**
+ * 标题: ProjectCard
+ * 说明: 项目卡片组件
+ * 时间: 2026-01-14
+ * @author: zhoujunyu
+ */
+
 import React, { useState, useRef, useEffect } from 'react';
-import { MoreVertical, Code, Edit2, Trash2, Share2, Check } from 'lucide-react';
+import { MoreVertical, Github, Edit2, Trash2, Share2, ExternalLink } from 'lucide-react';
 import { Project, ProjectStatus } from '../types';
 import { useI18n } from '../contexts/I18nContext';
 
@@ -9,6 +16,7 @@ interface ProjectCardProps {
   onEdit: (project: Project) => void;
   onDelete: (projectId: string) => void;
   onShare: (project: Project) => void;
+  onClick: (project: Project) => void;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ 
@@ -16,7 +24,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   isAuthenticated,
   onEdit,
   onDelete,
-  onShare
+  onShare,
+  onClick
 }) => {
   const { t } = useI18n();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,16 +35,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     name, 
     status, 
     description, 
+    summary,
     icon: Icon, 
     iconColorClass, 
     iconBgClass, 
     iconBorderClass,
     actionLabel,
     actionIcon: ActionIcon,
-    repoUrl
+    repoUrl,
+    siteUrl
   } = project;
 
-  // Handle click outside to close menu
+  // 处理点击外部关闭菜单
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -52,8 +63,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     };
   }, [isMenuOpen]);
 
+  /**
+   * 处理访问网站按钮点击
+   */
+  const handleVisitClick = () => {
+    if (siteUrl) {
+      window.open(siteUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
   return (
-    <div className="group relative flex flex-col p-5 rounded-xl border border-slate-200 dark:border-card-border bg-white dark:bg-card-dark hover:shadow-xl hover:shadow-primary/5 dark:hover:border-primary/50 transition-all duration-300">
+    <div 
+      className="group relative flex flex-col p-5 rounded-xl border border-slate-200 dark:border-card-border bg-white dark:bg-card-dark hover:shadow-xl hover:shadow-primary/5 dark:hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+      onClick={() => onClick(project)}
+    >
       <div className="flex justify-between items-start mb-3">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-lg flex items-center justify-center border ${iconBgClass} ${iconBorderClass}`}>
@@ -74,10 +96,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {status === ProjectStatus.ERROR && (
                 <span className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.3)]"></span>
               )}
+              {status === ProjectStatus.CODE_ONLY && (
+                <span className="w-2 h-2 rounded-full bg-violet-500"></span>
+              )}
               
               <span className={`text-[11px] font-medium uppercase tracking-wider ${
                 status === ProjectStatus.ONLINE ? 'text-emerald-600 dark:text-emerald-400' :
                 status === ProjectStatus.ERROR ? 'text-red-500' :
+                status === ProjectStatus.CODE_ONLY ? 'text-violet-600 dark:text-violet-400' :
                 'text-slate-500'
               }`}>
                 {t(`status.${status}`)}
@@ -86,8 +112,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         </div>
         
-        {/* Dropdown Menu Trigger */}
-        <div className="relative" ref={menuRef}>
+        {/* 下拉菜单触发器 */}
+        <div className="relative" ref={menuRef} onClick={(e) => e.stopPropagation()}>
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className={`text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors ${isMenuOpen ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white' : ''}`}
@@ -95,7 +121,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <MoreVertical className="w-5 h-5" />
           </button>
 
-          {/* Dropdown Menu */}
+          {/* 下拉菜单 */}
           {isMenuOpen && (
             <div className="absolute right-0 top-8 w-40 bg-white dark:bg-[#1e2936] rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden z-20 animate-fade-in origin-top-right">
               <div className="py-1">
@@ -132,29 +158,42 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       <p className="text-slate-500 dark:text-slate-400 text-sm mb-6 line-clamp-2 leading-relaxed h-10">
-        {description}
+        {summary || description}
       </p>
 
       <div className="mt-auto flex gap-2">
-        <button className="flex-1 bg-slate-100 dark:bg-[#233648] hover:bg-primary hover:text-white text-slate-700 dark:text-white text-xs font-medium py-2 px-3 rounded-lg flex items-center justify-center gap-2 transition-all group-hover:bg-primary group-hover:text-white">
+        {/* 访问网站按钮 - 使用 siteUrl */}
+        <button 
+          onClick={(e) => { e.stopPropagation(); handleVisitClick(); }}
+          disabled={!siteUrl}
+          className={`flex-1 text-xs font-medium py-2 px-3 rounded-lg flex items-center justify-center gap-2 transition-all ${
+            siteUrl 
+              ? 'bg-slate-100 dark:bg-[#233648] hover:bg-primary hover:text-white text-slate-700 dark:text-white group-hover:bg-primary group-hover:text-white cursor-pointer'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+          }`}
+        >
           <ActionIcon className="w-4 h-4" />
           <span>{t(`actions.${actionLabel}`)}</span>
         </button>
+        
+        {/* 查看代码按钮 - 使用 repoUrl */}
         <a 
           href={repoUrl || '#'} 
           target={repoUrl && repoUrl !== '#' ? "_blank" : undefined}
           rel={repoUrl && repoUrl !== '#' ? "noopener noreferrer" : undefined}
           aria-label="View Code" 
-          className={`w-9 h-9 flex items-center justify-center rounded-lg border transition-colors ${
+          title={repoUrl ? "查看代码仓库" : "暂无仓库地址"}
+          className={`w-10 h-10 flex items-center justify-center rounded-lg border transition-colors ${
             repoUrl 
-              ? 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-600 cursor-pointer' 
+              ? 'border-slate-200 dark:border-slate-700 text-slate-500 hover:text-white hover:bg-slate-800 hover:border-slate-600 cursor-pointer' 
               : 'border-slate-100 dark:border-slate-800 text-slate-300 dark:text-slate-600 cursor-not-allowed'
           }`}
           onClick={(e) => {
+            e.stopPropagation();
             if (!repoUrl) e.preventDefault();
           }}
         >
-          <Code className="w-4 h-4" />
+          <Github className="w-5 h-5" />
         </a>
       </div>
     </div>

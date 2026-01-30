@@ -1,3 +1,10 @@
+/**
+ * 标题: Constants
+ * 说明: 项目常量配置文件
+ * 时间: 2026-01-14
+ * @author: zhoujunyu
+ */
+
 import { 
   Globe,
   Layout, 
@@ -22,7 +29,9 @@ export const PROJECTS: Project[] = [
     iconBgClass: 'bg-emerald-500/10',
     iconBorderClass: 'border-emerald-500/20',
     actionLabel: 'Visit',
-    actionIcon: ExternalLink
+    actionIcon: ExternalLink,
+    siteUrl: 'https://blog.example.com',              // 网站地址
+    repoUrl: 'https://github.com/example/blog'        // 仓库地址
   },
   {
     id: '2',
@@ -34,7 +43,9 @@ export const PROJECTS: Project[] = [
     iconBgClass: 'bg-blue-500/10',
     iconBorderClass: 'border-blue-500/20',
     actionLabel: 'Visit',
-    actionIcon: ExternalLink
+    actionIcon: ExternalLink,
+    siteUrl: 'https://company.example.com',
+    repoUrl: 'https://github.com/example/landing'
   },
   {
     id: '3',
@@ -46,7 +57,9 @@ export const PROJECTS: Project[] = [
     iconBgClass: 'bg-amber-500/10',
     iconBorderClass: 'border-amber-500/20',
     actionLabel: 'Details',
-    actionIcon: Settings
+    actionIcon: Settings,
+    siteUrl: 'https://shop.example.com',
+    repoUrl: 'https://github.com/example/shop'
   },
   {
     id: '4',
@@ -58,7 +71,9 @@ export const PROJECTS: Project[] = [
     iconBgClass: 'bg-red-500/10',
     iconBorderClass: 'border-red-500/20',
     actionLabel: 'Check',
-    actionIcon: Activity
+    actionIcon: Activity,
+    siteUrl: 'https://admin.example.com',
+    repoUrl: 'https://github.com/example/admin'
   },
   {
     id: '5',
@@ -70,7 +85,9 @@ export const PROJECTS: Project[] = [
     iconBgClass: 'bg-purple-500/10',
     iconBorderClass: 'border-purple-500/20',
     actionLabel: 'Visit',
-    actionIcon: ExternalLink
+    actionIcon: ExternalLink,
+    siteUrl: 'https://docs.example.com',
+    repoUrl: 'https://github.com/example/docs'
   },
   {
     id: '6',
@@ -82,6 +99,8 @@ export const PROJECTS: Project[] = [
     iconBgClass: 'bg-teal-500/10',
     iconBorderClass: 'border-teal-500/20',
     actionLabel: 'Analyze',
-    actionIcon: BarChart2
+    actionIcon: BarChart2,
+    siteUrl: 'https://analytics.example.com',
+    repoUrl: 'https://github.com/example/analytics'
   }
 ];

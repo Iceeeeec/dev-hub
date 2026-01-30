@@ -9,7 +9,8 @@ import {
   User,
   StickyNote,
   Shield,
-  ShieldCheck
+  ShieldCheck,
+  KeyRound
 } from 'lucide-react';
 import { useI18n } from '../contexts/I18nContext';
 
@@ -101,11 +102,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
         
         {/* Admin Login/Logout Button */}
         {isAuthenticated ? (
-          <NavItem 
-             icon={LogOut} 
-             label={t('sidebar.logout')} 
-             onClick={onLogoutClick}
-          />
+          <>
+            <NavItem 
+               icon={KeyRound} 
+               label={t('sidebar.changePassword')} 
+               isActive={currentView === 'changePassword'}
+               onClick={() => onNavigate('changePassword')}
+            />
+            <NavItem 
+               icon={LogOut} 
+               label={t('sidebar.logout')} 
+               onClick={onLogoutClick}
+            />
+          </>
         ) : (
           <NavItem 
              icon={Shield} 
@@ -114,13 +123,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
           />
         )}
         
+        {/* Author Info Label */}
+        <div className="px-3 mt-6 mb-2">
+          <h3 className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+            {t('sidebar.authorInfo')}
+          </h3>
+        </div>
+
         <div 
-          className="flex items-center gap-3 px-3 py-3 mt-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2936] rounded-lg transition-colors group"
+          className="flex items-center gap-3 px-3 py-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#1e2936] rounded-lg transition-colors group"
           onClick={() => onNavigate('authorProfile')}
         >
           <div 
             className="w-9 h-9 rounded-full bg-cover bg-center ring-2 ring-slate-100 dark:ring-slate-800 group-hover:ring-slate-200 dark:group-hover:ring-slate-700 transition-all"
-            style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNm9oHeMdYkQ7_cSgUU7lixtUY5XYB7gpK8pmdHoa3FXm2TPi7J1Kh4sflS1vRf1zzyEbQuV7T9MJ-GmDy3_9e372xPh9BhpwNH6gkgMvEmkvRjiI_6nDpblEyjcIK4dq8yE68oizXkIgqnRsPQ5LR90GVev_UXhscxoC97f9rexyutGM9I7icXgfoAFC4C8eycalPFXKiahYTTUEP83i-5GR8Xg8iS1rWrbFCWErhsQNAb3a9cU6_ZZkmjyV2dgsQ_QYHFhiihe_7")' }}
+            style={{ backgroundImage: 'url("https://shuwu-java.oss-cn-chengdu.aliyuncs.com/avatar/1739195886968_头像 (11).png")' }}
           >
              {isAuthenticated && (
                <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-[#111a22] rounded-full"></div>
@@ -128,10 +144,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div className="flex flex-col flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-               <p className="text-sm font-medium text-slate-900 dark:text-white leading-none truncate">Alex Dev</p>
+               <p className="text-sm font-medium text-slate-900 dark:text-white leading-none truncate">述雾</p>
                {isAuthenticated && <ShieldCheck className="w-3 h-3 text-primary" />}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-500 mt-1 truncate">alex@devhub.io</p>
+            <p className="text-xs text-slate-500 dark:text-slate-500 mt-1 truncate">1454131533@qq.com</p>
           </div>
         </div>
       </div>
